@@ -91,18 +91,37 @@ for the patient. That pattern is what Phases 2–4 of this repo teach.
     personal finance, AI orchestration).
     https://websterwang-ai.github.io
 
+## New — December 2026
+
+12. **Google — MedGemma 2 (general availability, 4 Dec 2026).** Open health AI
+    model, built on Gemma 4. The jump from v1: native tool calling — it can
+    query a patient's EHR with FHIR/SQL, write Python code to calculate
+    clinical scores, and ground answers in guidelines with citations. Two
+    sizes: 26B MoE for hospital servers and cloud (single 80GB+ GPU), and
+    E4B for mobile and offline workstations (4-bit runs on a phone, ~4–5 GB).
+    Multimodal: 2D imaging, clinical audio, text — radiology, pathology,
+    dermatology, ophthalmology. MedGemma v1: 10M+ downloads, 1,000+
+    derivative models. HAI-DEF Cookbook with code examples. Not for direct
+    clinical use without validation — Google says so itself.
+    https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/
+
 ## How they map to this repo
 
 - Phase 0–1 (setup, how LLMs work): no. 1 (the roadmap), no. 6 (MedGemma
   fine-tuning), no. 9 (LLMs as teaching tools).
 - Phase 2 (building with LLMs): no. 3 (RAG chatbot pattern), no. 4 and
-  no. 5 (FastAPI deployment pattern).
+  no. 5 (FastAPI deployment pattern), no. 12 (tool calling + FHIR pattern;
+  E4B on Colab is the Phase 0 GPU test).
 - Phase 3 (evaluation & safety): no. 3 (false negatives matter more than
   accuracy), no. 4 ("a tool that diagnoses the wrong kind of image isn't
-  safe"), no. 2 ("research, not clinical yet" honesty).
+  safe"), no. 2 ("research, not clinical yet" honesty), no. 12 (grounded
+  citations; "not for direct clinical use" honesty).
 - Project 2 (ECG classifier): no. 7 (signal processing), no. 8 (signal
   models + calibration).
 - As a learner, for revision: no. 10 (anatomy), no. 7 (CVS physiology).
+- The four imaging fields: no. 12 covers radiology, pathology, dermatology,
+  ophthalmology — radiology first (chest X-ray), same pipeline for the
+  other three.
 
 ## Learning order — small steps, in this order
 
@@ -114,3 +133,5 @@ for the patient. That pattern is what Phases 2–4 of this repo teach.
    endgame.
 5. No. 4 / no. 5 — compare the two NeuroScans; same problem, two builds.
 6. The rest as interest strikes — no. 2, 7, 8, 10, 11.
+7. No. 12 — try E4B on Colab with a chest X-ray; the Phase 0 GPU test
+   with a real medical model.
