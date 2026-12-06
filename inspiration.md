@@ -105,6 +105,9 @@ for the patient. That pattern is what Phases 2–4 of this repo teach.
     clinical use without validation — Google says so itself.
     https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/
 
+13. **SingHealth Duke-NUS / A*STAR — EVLF-FM (Explainable Vision Language Foundation Model for Medicine, 1 Dec 2026).** A foundation model that does not just diagnose — it shows its work: it highlights the region of concern in the image and explains, in clinical terms, which features led to the call. Trained and tested on 1.3M+ images from 18 datasets, across 10 imaging modalities and 6 specialties (ophthalmology, radiology, dermatology, pathology, pulmonology, hepatology). Internal testing: 89.5% average diagnostic accuracy — the highest of all generalist and specialist models compared — 84.2% mean localisation accuracy, ~90% on closed-ended visual questions. Externally validated on 13,000+ images from 17 datasets never used in training. 12 independent clinicians scored its explanations 4.25/5 (S.C.O.R.E. framework). A version is openly available and relatively compact, aimed at low-resource settings with few specialists. Research model, not a clinical tool yet — the next step is prospective testing.
+    https://www.duke-nus.edu.sg/newshub/media-releases/singhealth-explainable-medical-ai-multimodal-diagnoses
+
 ## How they map to this repo
 
 - Phase 0–1 (setup, how LLMs work): no. 1 (the roadmap), no. 6 (MedGemma
@@ -115,13 +118,16 @@ for the patient. That pattern is what Phases 2–4 of this repo teach.
 - Phase 3 (evaluation & safety): no. 3 (false negatives matter more than
   accuracy), no. 4 ("a tool that diagnoses the wrong kind of image isn't
   safe"), no. 2 ("research, not clinical yet" honesty), no. 12 (grounded
-  citations; "not for direct clinical use" honesty).
+  citations; "not for direct clinical use" honesty), no. 13 (explainability —
+  a model is only as trustworthy as the evidence it shows; explanations
+  scored by clinicians).
 - Project 2 (ECG classifier): no. 7 (signal processing), no. 8 (signal
   models + calibration).
 - As a learner, for revision: no. 10 (anatomy), no. 7 (CVS physiology).
 - The four imaging fields: no. 12 covers radiology, pathology, dermatology,
   ophthalmology — radiology first (chest X-ray), same pipeline for the
-  other three.
+  other three. No. 13 covers the same four plus pulmonology and hepatology —
+  and adds the explainability layer.
 
 ## Learning order — small steps, in this order
 
@@ -135,3 +141,5 @@ for the patient. That pattern is what Phases 2–4 of this repo teach.
 6. The rest as interest strikes — no. 2, 7, 8, 10, 11.
 7. No. 12 — try E4B on Colab with a chest X-ray; the Phase 0 GPU test
    with a real medical model.
+8. No. 13 — the explainability pattern: read how EVLF-FM shows its evidence —
+   the standard every Phase 3 eval should be judged by.
