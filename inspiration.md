@@ -108,17 +108,40 @@ for the patient. That pattern is what Phases 2–4 of this repo teach.
 13. **SingHealth Duke-NUS / A*STAR — EVLF-FM (Explainable Vision Language Foundation Model for Medicine, 1 Dec 2026).** A foundation model that does not just diagnose — it shows its work: it highlights the region of concern in the image and explains, in clinical terms, which features led to the call. Trained and tested on 1.3M+ images from 18 datasets, across 10 imaging modalities and 6 specialties (ophthalmology, radiology, dermatology, pathology, pulmonology, hepatology). Internal testing: 89.5% average diagnostic accuracy — the highest of all generalist and specialist models compared — 84.2% mean localisation accuracy, ~90% on closed-ended visual questions. Externally validated on 13,000+ images from 17 datasets never used in training. 12 independent clinicians scored its explanations 4.25/5 (S.C.O.R.E. framework). A version is openly available and relatively compact, aimed at low-resource settings with few specialists. Research model, not a clinical tool yet — the next step is prospective testing.
     https://www.duke-nus.edu.sg/newshub/media-releases/singhealth-explainable-medical-ai-multimodal-diagnoses
 
+14. **Google DeepMind — EmbeddingGemma for Biomedicine (17 Dec 2026).** The
+    retrieval half of no. 12: an open, lightweight multimodal embedding model
+    that turns medical images, clinical text and single-cell gene-expression
+    profiles into vectors in one shared 768-dimensional space, so one search
+    can match a chest X-ray, a clinical note and a guideline passage. Built
+    on Gemma 4, from EmbeddingGemma 2. Modular: 270M parameters for text
+    only (~550 MB), 440M for text and images (~880 MB), in a 740M-parameter
+    unified checkpoint; compressed on-device builds start under 200 MB, so
+    it runs on a hospital server, a workstation or a phone, fully offline —
+    patient data never has to leave the building. 8,192-token context: a
+    whole radiology report, a multi-resource FHIR summary or a four-view
+    mammogram in one pass. Google's own model card: beats baselines on 32 of
+    33 primary biomedical benchmarks, beats MedSigLIP on 26 of 27 imaging
+    and clinical-text tasks. Paired with MedGemma 2 it is the verifiable
+    retrieval layer for on-premises RAG: on Google's synthetic longitudinal
+    health-record QA benchmark, MedGemma 2 reached 95.0% accuracy using only
+    the top five records it retrieved, close to the 97.4% upper bound with
+    all relevant records handed over. An embedding model, not a
+    diagnostician — it retrieves, it doesn't diagnose.
+    https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/
+
 ## How they map to this repo
 
 - Phase 0–1 (setup, how LLMs work): no. 1 (the roadmap), no. 6 (MedGemma
   fine-tuning), no. 9 (LLMs as teaching tools).
 - Phase 2 (building with LLMs): no. 3 (RAG chatbot pattern), no. 4 and
   no. 5 (FastAPI deployment pattern), no. 12 (tool calling + FHIR pattern;
-  E4B on Colab is the Phase 0 GPU test).
+  E4B on Colab is the Phase 0 GPU test), no. 14 (embeddings are the
+  retrieval half of RAG; the 270M text-only model can run the Phase 2
+  exercise on a laptop).
 - Phase 3 (evaluation & safety): no. 3 (false negatives matter more than
-  accuracy), no. 4 ("a tool that diagnoses the wrong kind of image isn't
-  safe"), no. 2 ("research, not clinical yet" honesty), no. 12 (grounded
-  citations; "not for direct clinical use" honesty), no. 13 (explainability —
+  accuracy), no. 4 (\"a tool that diagnoses the wrong kind of image isn't
+  safe\"), no. 2 (\"research, not clinical yet\" honesty), no. 12 (grounded
+  citations; \"not for direct clinical use\" honesty), no. 13 (explainability —
   a model is only as trustworthy as the evidence it shows; explanations
   scored by clinicians).
 - Project 2 (ECG classifier): no. 7 (signal processing), no. 8 (signal
@@ -143,3 +166,5 @@ for the patient. That pattern is what Phases 2–4 of this repo teach.
    with a real medical model.
 8. No. 13 — the explainability pattern: read how EVLF-FM shows its evidence —
    the standard every Phase 3 eval should be judged by.
+9. No. 14 — the embeddings behind RAG: try the 270M text-only model on his
+   own prep notes; the Phase 2 exercise with a real medical embedder.
